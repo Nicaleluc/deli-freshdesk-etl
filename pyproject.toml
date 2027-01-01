@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deli-freshdesk-etl"
+version = "0.1.0"
+description = "ETL incremental Freshdesk -> Azure SQL: tickets, conversaciones, adjuntos y vectores"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+    "requests",
+    "pyodbc",
+    "sqlalchemy",
+    "beautifulsoup4",
+    "azure-storage-blob>=12.19,<13",
+    "pypdf>=4,<7",
+    "python-docx>=1.1,<2",
+    "openpyxl>=3.1,<4",
+    "Pillow>=10,<12",
+    # Vectores con Foundry / Azure OpenAI (cli.vectorizar)
+    "azure-identity>=1.15,<2",
+    "openai>=1.40,<2",
+]
+
+[project.optional-dependencies]
+# Tests
+dev = [
+    "pytest>=8",
+]
+# OCR de imagenes y PDF escaneado (cli.adjuntos). Sin esto, esos adjuntos
+# se guardan pero quedan sin texto.
+ocr = [
+    "pytesseract>=0.3",
+    "Pillow>=10",
+]
+# Quita nombres y lugares del texto antes de vectorizar. Ademas:
+# py -m spacy download es_core_news_md
+anonimizacion = [
+    "spacy",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["etl*", "config*", "cli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]

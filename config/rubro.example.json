@@ -1,0 +1,10 @@
+{
+  "rubro": "comercios",
+  "protegidos": [
+    "sucursal",
+    "sucursales"
+  ],
+  "etiquetas": [
+    "Sucursal"
+  ]
+}

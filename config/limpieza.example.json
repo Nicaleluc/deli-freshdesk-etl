@@ -1,0 +1,6 @@
+{
+  "quitar": [
+    "(?i)\\bgrupo\\s+empresa\\s+demo\\b",
+    "(?i)\\bcalle\\s+falsa\\s+123\\b"
+  ]
+}
