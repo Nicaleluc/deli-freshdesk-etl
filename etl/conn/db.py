@@ -1,9 +1,13 @@
+import os
 from urllib.parse import quote_plus
 
 import pyodbc
 from sqlalchemy import create_engine
 
 from config.settings import SQL_DATABASE, SQL_PASSWORD, SQL_SERVER, SQL_USERNAME
+
+# "yes" solo para un servidor con certificado autofirmado.
+_CONFIAR_CERT = "yes" if os.getenv("SQL_TRUST_SERVER_CERTIFICATE", "").lower() == "yes" else "no"
 
 
 def _pwd_odbc() -> str:
@@ -34,7 +38,7 @@ def _conn_str():
         f"DATABASE={SQL_DATABASE};"
         f"UID={SQL_USERNAME};"
         f"PWD={_pwd_odbc()};"
-        "TrustServerCertificate=yes;"
+        f"TrustServerCertificate={_CONFIAR_CERT};"
     )
 
 
@@ -49,6 +53,6 @@ def get_engine():
         f"mssql+pyodbc://{quote_plus(SQL_USERNAME)}:{quote_plus(SQL_PASSWORD or '')}"
         f"@{SQL_SERVER}/{quote_plus(SQL_DATABASE)}"
         f"?driver=ODBC+Driver+18+for+SQL+Server"
-        f"&TrustServerCertificate=yes",
+        f"&TrustServerCertificate={_CONFIAR_CERT}",
         fast_executemany=True,
     )
